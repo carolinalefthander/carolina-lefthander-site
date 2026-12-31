@@ -74,7 +74,7 @@ const seen=(el,f)=>{const o=new IntersectionObserver(([e])=>{if(e.isIntersecting
 const U=$('.gr');if(!calm){U.classList.add('lo');seen(U,()=>U.classList.remove('lo'))}
 const K=$('.ck');if(!calm){K.classList.add('lo');[...K.children].forEach((e,i)=>e.style.transitionDelay=i*260+'ms');seen(K,()=>K.classList.remove('lo'))}
 // Lead clips: each plays through, rests on its last picture, then hands over to the next.
-const CL=[['lumina4','Our surf system, Lumina, made this look back at a year of waves.'],['swing3','Former pro Jamie Hemingway breaks down a swing.'],['homer2','Gone. 81 mph est., 290 ft est.'],['week','A sample week of surf, from our own AI forecast.']],REST=2000;
+const CL=[['lumina5','Our surf system, Lumina, made this look back at a year of waves.'],['swing3','Former pro Jamie Hemingway breaks down a swing.'],['homer2','Gone. 81 mph est., 290 ft est.'],['week','A sample week of surf, from our own AI forecast.']],REST=2000;
 $('.stage').innerHTML=CL.map(([f,c],i)=>`<video src="${f}.mp4" poster="${f}.jpg" muted playsinline preload="${i?'metadata':'auto'}" aria-label="${c}"></video>`).join('');
 const V=[...document.querySelectorAll('.stage video')],H=$('#hold');let at=0,held=calm,t=0;
 const play=()=>{H.textContent=held?'\u25B6':'\u275A\u275A';H.setAttribute('aria-label',held?'Play clips':'Pause clips');if(held){clearTimeout(t);V[at].pause()}else V[at].play().catch(()=>{})};
